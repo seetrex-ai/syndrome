@@ -111,6 +111,10 @@ export default defineConfig({
     // testing-library's waitFor at 4 s instead of 1 s: the deferred panels
     // (chart, viewer) time out under a full parallel run (tests/helpers/setup.ts).
     setupFiles: ["tests/helpers/setup.ts"],
+    // 30 s instead of Vitest's 5 s: the timeout catches hangs, not slowness
+    // (speed is `npm run bench`). Several jsdom and grid tests take 4-6 s
+    // unloaded and failed intermittently with 32 workers in parallel.
+    testTimeout: 30_000,
     // The plugin's virtual module exists for the bundler only; under Node the
     // UI tests get an inert hook (tests/helpers/pwa-register-stub.ts).
     alias: {
